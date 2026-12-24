@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Bar</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="brand-gradient" x1="12" y1="18" x2="88" y2="82" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset=".48" stop-color="#60a5fa"/>
+              <stop offset=".72" stop-color="#2dd4bf"/>
+              <stop offset="1" stop-color="#f43f5e"/>
+            </linearGradient>
+          </defs>
+          <path d="M84 31H46C27 31 21 48 41 53H58C77 57 76 78 52 78H16" stroke="url(#brand-gradient)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 31C22 19 34 14 48 14H77" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+          <circle cx="70" cy="31" r="2.5" fill="#2dd4bf"/>
+          <circle cx="76.5" cy="31" r="2.5" fill="#a855f7"/>
+          <circle cx="83" cy="31" r="2.5" fill="#f43f5e"/>
+        </svg>
+      </span>
+      <h1>Smart Bar</h1>
+    </div>
+    <div class="top-bar">
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.3"/>
+          <path d="m15.5 15.5 4.2 4.2"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Search open tabs..." aria-label="Search open tabs">
+      </div>
+      <button id="btn-new-tab" class="icon-btn" title="New tab" aria-label="New tab">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="btn-open-all" class="icon-btn quick-launch-btn" title="Quick Launch (Open All)" aria-label="Quick Launch (Open All)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Quick Launch settings" aria-label="Quick Launch settings">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.09a1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51h-.09a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.09a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1v-.09a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1v.09Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="focus-bar">
+    <label class="focus-label">
+      <span class="focus-mark" aria-hidden="true">◎</span>
+      <span>Focus Mode</span>
+      <input type="checkbox" id="focus-mode-toggle" role="switch" aria-label="Focus Mode">
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    </label>
+    <select id="focus-category" class="hidden" aria-label="Category to focus on"></select>
+  </div>
+
+  <div id="empty-search-state" class="hidden">No tabs match your search.</div>
+  
+  <main id="categories-container"></main>
+
+  <footer class="status-bar">
+    <span class="status-count"><span class="status-dot"></span><strong id="footer-tab-count">0</strong> open tabs</span>
+  </footer>
+
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <form id="quick-launch-form" class="settings-content">
+      <div class="settings-heading">
+        <div>
+          <p class="settings-eyebrow">SMART BAR SETTINGS</p>
+          <h2 id="settings-title">Open All</h2>
+        </div>
+        <button id="btn-close-settings" class="dialog-close" type="button" aria-label="Close settings">×</button>
+      </div>
+      <p class="settings-description">Manage the links opened by Quick Launch.</p>
+      <label class="settings-label" for="quick-launch-url">Open All (Quick Launch) Manager</label>
+      <div class="quick-launch-entry">
+        <input id="quick-launch-url" type="url" placeholder="https://example.com" autocomplete="url" required>
+        <button class="settings-add-btn" type="submit">Add</button>
+      </div>
+      <p id="settings-error" class="settings-error hidden" role="alert"></p>
+      <ul id="quick-launch-list" class="quick-launch-list"></ul>
+    </form>
+  </dialog>
+
+  <template id="tpl-category">
+    <div class="category-group">
+      <div class="category-header">
+        <span class="category-icon"></span>
+        <span class="category-name"></span>
+        <span class="category-count"></span>
+        <button class="expand-btn" aria-label="Collapse category">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m7 10 5 5 5-5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="category-tabs"></div>
+    </div>
+  </template>
+
+  <template id="tpl-tab">
+    <div class="tab-item">
+      <img class="tab-favicon" src="" alt="">
+      <div class="tab-info">
+        <div class="tab-title"></div>
+        <div class="tab-url"></div>
+      </div>
+      <button class="close-btn" title="Close tab">✕</button>
+    </div>
+  </template>
+
+  <script src="storage.js"></script>
+  <script src="categorizer.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

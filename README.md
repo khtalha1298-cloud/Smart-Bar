@@ -1,94 +1,23 @@
-# Smart Bar — Intelligent Chrome Tab Organizer
+# Smart Bar
 
-**Smart Bar** is a Google Chrome extension that helps users manage crowded browser tabs through a color-coded vertical side panel. It was developed by **Khwaja Talha Hassan** and **Wasiq Mansoor** as an HCI & CG lab final project at **SZABIST Islamabad**.
+A vertical browser tab organizer extension for Chrome. Built for HCI evaluation.
 
-## Overview
+## Installation for Testing
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. Turn on **Developer mode** (toggle switch in the top right corner).
+3. Click **Load unpacked**.
+4. Select the `SmartSide` project folder on your computer.
+5. Pin the extension to your toolbar, and click its icon to open the Chrome side panel.
 
-When many tabs are open, Chrome's horizontal tab strip becomes crowded and page titles can be difficult to identify. Smart Bar provides a more organized view by displaying open tabs in a vertical sidebar and grouping recognized websites into categories.
+## Side Panel Position and Width
+- To move the panel to the left, open Chrome **Settings → Appearance → Side panel** and choose **Show on left**.
+- To make it narrower or wider, drag the panel's inner edge. Chrome controls the side panel's position and width; extensions cannot change those browser-level settings themselves.
+- Turn on **Focus Mode** and choose a category to emphasize it while keeping every browser tab open. Turning Focus Mode off restores the previous collapsed-category layout.
+- Open the gear menu to add or remove links used by **Quick Launch**.
+- Google apps are grouped under **Google**, while explicitly listed AI, Social, and Entertainment sites use their matching categories.
 
-## Key Features
-
-- **Vertical tab sidebar:** View open browser tabs in a dedicated Chrome side panel.
-- **Automatic grouping:** Organizes recognized websites into categories including AI, Google, Education, Social, Work, Entertainment and News.
-- **Unorganised group:** Keeps websites that do not match the category rules visible in a separate group.
-- **Search:** Filter open tabs by page title or website.
-- **Tab management:** Switch to a tab, close a tab, or open a new tab from the sidebar.
-- **Custom categories:** Create and rename categories and move tabs between groups.
-- **Focus Mode:** Keep a selected category expanded while collapsing unrelated groups. Tabs are not closed.
-- **Open All / Quick Launch:** Reopen saved websites together and reuse matching tabs that are already open to avoid duplicates.
-- **Collapsible groups:** Expand or collapse categories to keep the sidebar tidy.
-- **Local storage:** Save categories, favorite websites and settings using Chrome Storage.
-
-## Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-- Chrome Extension Manifest V3
-- Chrome Side Panel API
-- Chrome Tabs API
-- Chrome Storage API
-
-## Repository Contents
-
-```text
-Smart-Bar/
-├── Extension/
-│   └── Smart Bar/
-│       ├── manifest.json
-│       ├── background.js
-│       ├── categorizer.js
-│       ├── sidepanel.html
-│       ├── sidepanel.css
-│       ├── sidepanel.js
-│       └── storage.js
-├── Documentation/
-│   ├── Smart-Bar-Project-Proposal.pdf
-│   ├── Smart-Bar-Project-Report.pdf
-│   └── Smart-Bar-Presentation.pptx
-└── README.md
-```
-
-The extension source files are provided in the `Smart Bar/Smart Bar/` folder inside the supplied ZIP archive. The documentation folder above is the suggested location for the proposal, report and presentation after uploading them to this repository.
-
-## Installation
-
-1. Download or clone this repository.
-2. Extract the project ZIP if the extension folder is still compressed.
-3. Open Google Chrome and visit `chrome://extensions/`.
-4. Turn on **Developer mode**.
-5. Click **Load unpacked**.
-6. Select the inner **Smart Bar** folder that directly contains `manifest.json`.
-7. Open the Smart Bar side panel in Chrome to use the extension.
-
-## Privacy
-
-Smart Bar is designed to keep its categories, saved websites and settings on the user's computer through Chrome Storage. It does not require a user account or cloud-sync service.
-
-## Limitations and Future Improvements
-
-- The current project targets desktop Google Chrome.
-- Some websites may need manual categorization if they are not covered by the grouping rules.
-- Settings do not synchronize between devices.
-- Chrome may restrict extension actions on certain browser or system pages.
-
-Possible future improvements include:
-- An undo option for accidentally closed tabs.
-- Import and export for categories and saved websites.
-- Keyboard shortcuts for search and tab switching.
-- Support for additional Chromium-based browsers.
-
-## Project Team
-
-| Member | Role |
-|---|---|
-| Khwaja Talha Hassan | Project Lead |
-| Wasiq Mansoor | Team Member |
-
-**Course:** HCI & CG — BSCS-3C  
-**Institute:** SZABIST Islamabad  
-**Submitted to:** Sir Ammad Noor
-
----
-
-*This repository contains the Smart Bar extension source code and its supporting project documentation.*
+## Implemented in Phases 1-5:
+- **Phase 1 & 2:** Project structure, manifest generation, side panel injection.
+- **Phase 3:** Tab rendering, tab deletion, active tab highlighting, real-time sync with browser events.
+- **Phase 4:** Rule-based automatic categorization (AI, Education, Social, Work, Entertainment, News, Unorganised) with pastel color scheme.
+- **Phase 5:** Real-time search (by title/URL), New Tab button, and Open All (Quick Launch) preventing duplicate tabs.
