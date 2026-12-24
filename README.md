@@ -6,7 +6,7 @@ A vertical browser tab organizer extension for Chrome. Built for HCI evaluation.
 1. Open Google Chrome and navigate to `chrome://extensions/`.
 2. Turn on **Developer mode** (toggle switch in the top right corner).
 3. Click **Load unpacked**.
-4. Select the `SmartSide` project folder on your computer.
+4. Select the `Smart Bar` project folder on your computer.
 5. Pin the extension to your toolbar, and click its icon to open the Chrome side panel.
 
 ## Side Panel Position and Width
